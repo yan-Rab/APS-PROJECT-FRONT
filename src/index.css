@@ -1,11 +1,7 @@
 :root {
-  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
+  font-family: "Roboto", sans-serif;
   font-weight: 400;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
 
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -15,14 +11,23 @@
   min-width: 100vw;
   min-height: 100vh;
   box-sizing: border-box;
-
+  margin: 0;
   --c-gray: #f9fafb;
   --c-gray-2: #4b5563;
   --c-gray-3: #374151;
   --c-gray-4: #6b7280;
+  --c-gray-5: #64748b;
+  --c-gray-6: #0f172a;
+  --c-gray-7: #f8fafc;
   --c-black: #111827;
   --c-green: #0d9488;
   --c-green-2: #f0fdfa;
+  --c-green-3: #0f766e;
+}
+
+.main {
+  min-height: 100vh;
+  min-width: 100vh;
 }
 
 .roboto-regular {
@@ -49,19 +54,45 @@
   font-variation-settings: "wdth" 800;
 }
 
-.ecg {
-  fill: none;
-  stroke: var(--c-green);
-  stroke-width: 4;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  stroke-dasharray: 1000;
-  stroke-dashoffset: 1000;
-  animation: draw 3s linear infinite;
+.w-100 {
+  width: 100%;
 }
 
-@keyframes draw {
-  to {
-    stroke-dashoffset: 0;
-  }
+.flex {
+  display: flex;
+}
+
+.flex-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.p-1 {
+  padding: 1rem;
+}
+
+.gap-1 {
+  gap: 1rem;
+}
+
+.gap-2 {
+  gap: 2rem;
+}
+
+.mt-1{
+  margin-top: 1rem;
+}
+
+.mt-2{
+  margin-top: 2rem;
+}
+
+.m-1 {
+  margin: 1rem;
+}
+
+
+.space-between {
+  display: flex;
+  justify-content: space-between;
 }

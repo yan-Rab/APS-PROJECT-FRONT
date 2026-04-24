@@ -1,11 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { Navigate } from "react-router";
+import { useProfile } from "../hooks/useProfile";
 
 export function ProtectedRoute({ children }: any) {
-  const [user, setUser] = useState<any>(undefined);
+  const { profile, setProfile } = useProfile()
 
   async function checkAuth() {
-    const response = await fetch("http://localhost:8000/api/me/", {
+    const response = await fetch(`${import.meta.env.VITE_DOMAIN}/api/me/`, {
       credentials: "include",
     });
 
@@ -14,14 +15,14 @@ export function ProtectedRoute({ children }: any) {
     return response.json();
   }
   useEffect(() => {
-    checkAuth().then(setUser);
+    checkAuth().then(setProfile);
   }, []);
 
-  if (user === undefined) {
+  if (profile === undefined) {
     return <p>Carregando...</p>;
   }
 
-  if (!user) {
+  if (!profile) {
     return <Navigate to="/login" replace />;
   }
 

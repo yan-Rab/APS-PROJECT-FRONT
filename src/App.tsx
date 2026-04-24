@@ -1,17 +1,15 @@
-import { useNavigate } from 'react-router';
 import './App.css'
 import './index.css'
-import { logout } from './services/api';
+import { Outlet } from 'react-router'
+import { SideBar } from './components/sidebar';
 
 function App() {
-  const navigate = useNavigate();
-
-  async function handleLogout() {
-    await logout();
-    navigate("/login");
-  }
-
-  return <button onClick={handleLogout}>Sair</button>;
+  return (
+    <div className='app'>
+      <SideBar />
+      <Outlet />
+    </div>
+  )
 }
 
 export default App

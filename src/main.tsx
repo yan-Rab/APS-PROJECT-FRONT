@@ -5,10 +5,15 @@ import { router } from './routes/index.tsx'
 import { RouterProvider } from 'react-router'
 import "@radix-ui/themes/styles.css";
 import { Toaster } from 'react-hot-toast'
+import { ProfileProvider } from './context/profile/ProfileProvider.tsx'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <Toaster/>
-    <RouterProvider router={router} />
+    <div className='main'>
+      <Toaster/>
+      <ProfileProvider>
+        <RouterProvider router={router} />  
+      </ProfileProvider>
+    </div>
   </StrictMode>,
 )
