@@ -242,3 +242,36 @@ export async function createExam(data: FormData) {
 
   return response.json()
 }
+
+export async function classifyExam(exam_id: number) {
+  const csrfToken = await get_csrf_token()
+
+  const response = await fetch(`${import.meta.env.VITE_DOMAIN}/api/exams/${exam_id}/classify/`, {
+    method: "POST",
+    credentials: "include",
+    headers: {
+      "X-CSRFToken": csrfToken,
+    },
+  })
+
+  if (!response.ok) {
+    toast.error("Erro ao classificar o exame!");
+    throw new Error("Erro ao tentar classificar Exame!")
+  }
+
+  return response.json()
+}
+
+export async function createAndClassifyExam(data: FormData) {
+  const exam = await createExam(data)
+  
+  try {
+    const classified = await classifyExam(exam.id)
+    return classified
+  } catch {
+    // Exame foi criado mas a classificação falhou
+    // Retorna o exame sem classificação para não bloquear o fluxo
+    toast.error("Exame salvo, mas a classificação automática falhou.");
+    return exam
+  }
+}

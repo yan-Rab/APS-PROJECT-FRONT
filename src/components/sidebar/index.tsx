@@ -42,7 +42,7 @@ export function SideBar() {
       <div className='first'>
         <section className='logo-box'>
           <CiWavePulse1 color='#0f766e' size={36} />
-          <strong className='title'>MAMA IA</strong>
+          <strong className='title'>UPX LABS IA</strong>
         </section>
         <div className='items-box'>
           {renderItem('/dashboard', MdDashboard, 'Dashboard')}
